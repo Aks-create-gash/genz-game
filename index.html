@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GenZ Rhythm — Prototype</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>GenZ Rhythm</h1>
+      <div class="controls">
+        <button id="startBtn">Start</button>
+        <button id="pauseBtn" disabled>Pause</button>
+        <button id="restartBtn" disabled>Restart</button>
+      </div>
+    </header>
+
+    <section class="game-area">
+      <canvas id="gameCanvas" width="800" height="600" aria-label="Rhythm game canvas"></canvas>
+      <div class="hud">
+        <div class="score">Score: <span id="score">0</span></div>
+        <div class="time">Time: <span id="time">0</span>s</div>
+      </div>
+    </section>
+
+    <section class="leaderboard">
+      <h2>Top Scores</h2>
+      <ol id="leaderboardList"></ol>
+    </section>
+
+    <section class="info">
+      <h3>How to play</h3>
+      <p>Tap the screen (or press Space / Enter) precisely when the falling beat hits the target line. Short sessions — try to get the highest score!</p>
+    </section>
+
+    <footer>
+      <small>Prototype — local scores saved in your browser.</small>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js').catch(()=>{});
+    }
+  </script>
+</body>
+</html>
