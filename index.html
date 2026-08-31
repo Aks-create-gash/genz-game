@@ -10,13 +10,38 @@
 <body>
   <main class="app">
     <header>
-      <h1>GenZ Rhythm</h1>
+      <div class="brand">
+        <h1>GenZ Rhythm</h1>
+      </div>
       <div class="controls">
         <button id="startBtn">Start</button>
         <button id="pauseBtn" disabled>Pause</button>
         <button id="restartBtn" disabled>Restart</button>
+        <button id="clockToggle" aria-expanded="false" aria-controls="clockPanel">Clock</button>
       </div>
     </header>
+
+    <aside id="clockPanel" class="clock-panel" hidden>
+      <div class="clock-card" aria-labelledby="clock-label">
+        <label id="clock-label" for="tzSelect">Choose time zone</label>
+        <div class="controls-row">
+          <select id="tzSelect" aria-label="Time zone selector"></select>
+          <input id="tzCustom" placeholder="Or type IANA zone (e.g. Europe/London)" aria-label="Custom time zone" />
+          <button id="addCustomBtn">Show</button>
+        </div>
+
+        <div class="time-display" role="timer" aria-live="polite">
+          <div class="tz-name" id="tzName"></div>
+          <div class="time" id="timeString">--:--:--</div>
+          <div class="date" id="dateString"></div>
+        </div>
+
+        <div class="saved">
+          <h2>Saved zones</h2>
+          <ol id="savedList"></ol>
+        </div>
+      </div>
+    </aside>
 
     <section class="game-area">
       <canvas id="gameCanvas" width="800" height="600" aria-label="Rhythm game canvas"></canvas>
@@ -41,6 +66,7 @@
     </footer>
   </main>
 
+  <script src="clock.js" defer></script>
   <script src="script.js" defer></script>
   <script>
     if ('serviceWorker' in navigator) {
